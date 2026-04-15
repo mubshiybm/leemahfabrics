@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leemah — Our Story</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --tertiary: #2a2a2a;
+            --accent: #d4af37;
+            --accent-hover: #e5c158;
+            --text: #ffffff;
+            --text-muted: #888888;
+            --text-subtle: #555555;
+            --border: rgba(255,255,255,0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 3rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .icon-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--primary);
+        }
+
+        .about-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('/images/leemah_product1 (8).jpg') center/cover;
+            filter: brightness(0.3);
+            z-index: 1;
+        }
+
+        .about-hero-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            padding: 0 2rem;
+            max-width: 900px;
+        }
+
+        .about-label {
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .about-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.2s;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(10px); opacity: 0.5; }
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 8rem 3rem;
+            background: var(--primary);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .intro-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(30%);
+            transition: var(--transition);
+        }
+
+        .intro-image:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        .intro-image::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border: 1px solid var(--accent);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .intro-content {
+            padding: 2rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .intro-text {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--accent);
+            border-left: 2px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        /* Heritage Section - Timeline */
+        .heritage-section {
+            padding: 8rem 3rem;
+            background: var(--secondary);
+        }
+
+        .heritage-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .heritage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .heritage-subtitle {
+            color: var(--text-muted);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            max-width: 400px;
+            padding: 0 3rem;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--secondary);
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 8rem 3rem;
+            background: var(--primary);
+        }
+
+        .values-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .value-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Craftsmanship Section */
+        .craft-section {
+            padding: 8rem 3rem;
+            background: var(--secondary);
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .craft-content {
+            padding: 2rem;
+        }
+
+        .craft-text {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .craft-features {
+            list-style: none;
+        }
+
+        .craft-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .craft-features i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .craft-image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .craft-image {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .craft-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .craft-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .craft-image:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .craft-image:first-child img {
+            height: 350px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 6rem 3rem;
+            background: var(--primary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 8rem 3rem;
+            background: var(--secondary);
+        }
+
+        .team-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .team-photo {
+            border-color: var(--accent);
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .team-photo img {
+            filter: grayscale(0%);
+        }
+
+        .team-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .team-bio {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Sustainability Section */
+        .sustainability-section {
+            padding: 8rem 3rem;
+            background: var(--primary);
+        }
+
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .sustainability-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sustainability-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .sustainability-content {
+            padding: 2rem;
+        }
+
+        .sustainability-text {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .sustainability-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .pillar {
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-left: 3px solid var(--accent);
+        }
+
+        .pillar-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 3rem;
+            text-align: center;
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-text {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--text);
+            color: var(--text);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--text);
+            border-color: var(--text);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .intro-grid,
+            .craft-grid,
+            .sustainability-grid {
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header {
+                padding: 1rem 1.5rem;
+            }
+
+            .intro-grid,
+            .craft-grid,
+            .sustainability-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .intro-content,
+            .craft-content,
+            .sustainability-content {
+                padding: 0;
+            }
+
+            .intro-image::before {
+                display: none;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sustainability-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                text-align: left;
+                padding: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-title {
+                font-size: 2rem;
+            }
+
+            .section-title,
+            .heritage-title,
+            .cta-title {
+                font-size: 1.75rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-image:first-child {
+                grid-column: 1;
+            }
+
+            .timeline-year {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="/html/index.html" class="logo">L&M<br>FABRICS</a>
+        
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/html/collection.html">Collection</a></li>
+                <li><a href="/html/accessories.html">Accessories</a></li>
+                <li><a href="/html/journal.html">Journal</a></li>
+                <li><a href="/html/contact.html">Contact</a></li>
+                <li><a href="/html/about.html">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" onclick="toggleSearch()">
+                <i class="fas fa-search"></i>
+            </button>
+            <a href="/html/signup.html" class="icon-btn" title="Sign Up / Login">
+                <i class="fas fa-user"></i>
+            </a>
+            <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-bg"></div>
+        <div class="about-hero-content">
+            <p class="about-label">Our Story</p>
+            <h1 class="about-title">Crafting Elegance Since 2024</h1>
+            <p class="about-subtitle">A journey of passion, precision, and the pursuit of timeless beauty in contemporary fashion.</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>Discover Our Story</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+        <div class="intro-grid">
+            <div class="intro-image">
+                <img src="/images/leemah_product1 (8).jpg" alt="Leemah Atelier">
+            </div>
+            <div class="intro-content">
+                <p class="section-label">The Beginning</p>
+                <h2 class="section-title">Where Vision Meets Craftsmanship</h2>
+                <p class="intro-text">Leemah was born from a simple yet profound belief: that true luxury lies in the details. Founded in 2024, we set out to create a brand that would redefine contemporary fashion by blending timeless elegance with modern sensibilities.</p>
+                <p class="intro-text">Our journey began in a small atelier, where our founder's passion for exceptional quality and sustainable practices took shape. Today, Leemah stands as a testament to the idea that fashion can be both beautiful and responsible.</p>
+                <blockquote class="intro-quote">"We don't create garments. We create heirlooms for the modern wardrobe."</blockquote>
+                <p class="intro-text">Every piece that bears the Leemah name carries with it a story of meticulous craftsmanship, ethical sourcing, and an unwavering commitment to excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Timeline Section -->
+    <section class="heritage-section">
+        <div class="heritage-header">
+            <p class="section-label">Our Journey</p>
+            <h2 class="heritage-title">Heritage & Milestones</h2>
+            <p class="heritage-subtitle">From our humble beginnings to becoming a name synonymous with contemporary luxury.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3 class="timeline-title">The Foundation</h3>
+                    <p class="timeline-text">Leemah is established with a vision to create sustainable luxury fashion. Our first collection of 12 pieces debuts to critical acclaim.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3 class="timeline-title">Sustainability Pledge</h3>
+                    <p class="timeline-text">We commit to 100% sustainable materials and ethical manufacturing practices, partnering with artisans who share our values.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3 class="timeline-title">Global Recognition</h3>
+                    <p class="timeline-text">Leemah launches internationally, bringing our vision of contemporary elegance to fashion capitals around the world.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <h3 class="timeline-title">The Future</h3>
+                    <p class="timeline-text">Continuing our journey of innovation, we expand into new categories while staying true to our core values of quality and sustainability.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-header">
+            <p class="section-label">Our Philosophy</p>
+            <h2 class="heritage-title">Core Values</h2>
+            <p class="heritage-subtitle">The principles that guide every decision we make and every garment we create.</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <i class="fas fa-gem value-icon"></i>
+                <h3 class="value-title">Uncompromising Quality</h3>
+                <p class="value-text">We source only the finest materials and work with master craftspeople who share our dedication to excellence. Every stitch is placed with intention.</p>
+            </div>
+
+            <div class="value-card">
+                <i class="fas fa-leaf value-icon"></i>
+                <h3 class="value-title">Sustainable Luxury</h3>
+                <p class="value-text">True luxury respects the planet. From organic fabrics to zero-waste packaging, sustainability is woven into everything we do.</p>
+            </div>
+
+            <div class="value-card">
+                <i class="fas fa-heart value-icon"></i>
+                <h3 class="value-title">Timeless Design</h3>
+                <p class="value-text">We create pieces that transcend seasons and trends. Our designs are investments in your wardrobe that last for years, not months.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Section -->
+    <section class="craft-section">
+        <div class="craft-grid">
+            <div class="craft-content">
+                <p class="section-label">The Process</p>
+                <h2 class="section-title">Artisanal Craftsmanship</h2>
+                <p class="craft-text">Behind every Leemah garment is a team of skilled artisans who bring decades of experience to their craft. We believe that the human touch is irreplaceable in creating truly exceptional pieces.</p>
+                <p class="craft-text">Our ateliers combine traditional techniques with modern innovation, ensuring that each creation meets our exacting standards while pushing the boundaries of what's possible.</p>
+                
+                <ul class="craft-features">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Hand-finished details by master craftspeople</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Premium materials sourced from certified suppliers</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Rigorous quality control at every stage</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Limited production runs for exclusivity</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="craft-image-grid">
+                <div class="craft-image">
+                    <img src="/images/leemah_product1 (3).jpg" alt="Craftsmanship">
+                </div>
+                <div class="craft-image">
+                    <img src="/images/leemah_product1 (2).jpg" alt="Details">
+                </div>
+                <div class="craft-image">
+                    <img src="/images/leemah_product1 (4).jpg" alt="Materials">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Sustainable Materials</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Artisan Partners</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Countries Served</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Passion & Dedication</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-header">
+            <p class="section-label">The People</p>
+            <h2 class="heritage-title">Meet Our Team</h2>
+            <p class="heritage-subtitle">The visionaries and craftspeople behind the Leemah brand.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-photo">
+                    <img src="/images/leemah_product1 (8).jpg" alt="Founder">
+                </div>
+                <h3 class="team-name">Sarah Mitchell</h3>
+                <p class="team-role">Founder & Creative Director</p>
+                <p class="team-bio">With over 15 years in luxury fashion, Sarah founded Leemah with a vision to merge sustainability with timeless elegance.</p>
+            </div>
+
+            <div class="team-member">
+                <div class="team-photo">
+                    <img src="/images/leemah_product1 (3).jpg" alt="Designer">
+                </div>
+                <h3 class="team-name">James Chen</h3>
+                <p class="team-role">Head of Design</p>
+                <p class="team-bio">James brings his expertise from leading fashion houses to create Leemah's distinctive contemporary aesthetic.</p>
+            </div>
+
+            <div class="team-member">
+                <div class="team-photo">
+                    <img src="/images/leemah_product1 (4).jpg" alt="Operations">
+                </div>
+                <h3 class="team-name">Amina Hassan</h3>
+                <p class="team-role">Director of Operations</p>
+                <p class="team-bio">Amina ensures our commitment to ethical production and sustainable practices is maintained across all operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="sustainability-section">
+        <div class="sustainability-grid">
+            <div class="sustainability-image">
+                <img src="/images/leemah_product1 (9).jpg" alt="Sustainability">
+            </div>
+            <div class="sustainability-content">
+                <p class="section-label">Our Commitment</p>
+                <h2 class="section-title">Sustainable Future</h2>
+                <p class="sustainability-text">At Leemah, we believe that luxury and responsibility go hand in hand. Our commitment to sustainability isn't just a feature—it's the foundation of everything we create.</p>
+                <p class="sustainability-text">From sourcing organic and recycled materials to ensuring fair wages for all our artisans, we take a holistic approach to ethical fashion.</p>
+                
+                <div class="sustainability-pillars">
+                    <div class="pillar">
+                        <h4 class="pillar-title">Eco Materials</h4>
+                        <p class="pillar-text">Organic cotton, recycled fabrics, and biodegradable packaging.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4 class="pillar-title">Ethical Labor</h4>
+                        <p class="pillar-text">Fair wages and safe working conditions for all partners.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4 class="pillar-title">Zero Waste</h4>
+                        <p class="pillar-text">Minimizing waste through careful production planning.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4 class="pillar-title">Carbon Neutral</h4>
+                        <p class="pillar-text">Offsetting emissions through verified carbon credits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-title">Join the Leemah Journey</h2>
+        <p class="cta-text">Experience the difference of thoughtfully crafted, sustainable luxury fashion.</p>
+        <div class="cta-buttons">
+            <a href="/html/collection.html" class="btn btn-primary">Explore Collection</a>
+            <a href="/html/index.html" class="btn">Back to Home</a>
+        </div>
+    </section>
+
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Utility Functions
+        function toggleSearch() {
+            const searchTerm = prompt('Search:');
+            if (searchTerm) {
+                showNotification(`Searching for "${searchTerm}"...`);
+            }
+        }
+
+        function toggleMobileMenu() {
+            showNotification('Mobile menu coming soon');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'error' ? '#e74c3c' : 'var(--accent)'};
+                color: ${type === 'error' ? 'white' : 'var(--primary)'};
+                padding: 1rem 1.5rem;
+                border-radius: 4px;
+                font-weight: 500;
+                z-index: 4000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.value-card, .timeline-item, .stat-item, .team-member, .pillar').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
