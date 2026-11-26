@@ -7,6 +7,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -135,7 +136,6 @@ model Product {
   variants    Variant[]
   images      ProductImage[]
   wishlists   Wishlist[]
-  cartItems   CartItem[]
 
   @@index([categoryId])
   @@index([slug])
@@ -243,7 +243,7 @@ model CartItem {
 
 model Order {
   id            String   @id @default(cuid())
-  orderNumber   String   @unique
+  orderNumber   String   @unique(map: "Order_orderNumber_key")
   
   userId        String?
   user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
@@ -276,7 +276,6 @@ model Order {
   lines         OrderLine[]
   events        OrderEvent[]
 
-  @@unique([orderNumber])
   @@index([userId])
   @@index([status])
   @@index([paymentStatus])
@@ -360,6 +359,8 @@ model Discount {
   
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+
+  logs          DiscountLog[]
 
   @@index([code])
   @@index([active])

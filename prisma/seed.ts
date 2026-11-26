@@ -1,4 +1,3 @@
-// @ts-expect-error The generated client may not be reflected in package types yet.
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 

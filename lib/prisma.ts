@@ -1,15 +1,16 @@
-// PrismaClient is generated from the project's Prisma schema.
-// @ts-expect-error The generated client may not be reflected in package types yet.
 import { PrismaClient } from "@prisma/client";
 
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 export const prisma =
   globalForPrisma.prisma ||
   new PrismaClient({
-    log: ["query"],
+    log: process.env.NODE_ENV === "development" ? ["query"] : [],
+    errorFormat: "pretty",
   });
 
-if (process.env.NODE_ENV !== "production")
+if (process.env.NODE_ENV !== "production" && !process.env.__NEXT_PRIVATE_BUILD_MODE) {
   globalForPrisma.prisma = prisma;
+}
+
 
