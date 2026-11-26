@@ -11,7 +11,7 @@ const cartItemSchema = z.object({
   quantity: z.number().int().min(1),
 });
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
 
     const cart = await prisma.cart.findUnique({
       where: { userId },
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const body = await request.json();
     const { variantId, quantity } = cartItemSchema.parse(body);
 

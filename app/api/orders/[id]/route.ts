@@ -5,7 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -18,7 +18,7 @@ export async function GET(
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const { id } = await params;
 
     const order = await prisma.order.findFirst({

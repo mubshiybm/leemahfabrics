@@ -14,7 +14,7 @@ const updateProfileSchema = z.object({
   newPassword: z.string().min(6).optional(),
 });
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
 
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -67,7 +67,7 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const body = await request.json();
     const updateData = updateProfileSchema.parse(body);
 
@@ -120,7 +120,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     // Handle other updates
-    const dataToUpdate: any = {};
+    const dataToUpdate: Record<string, string> = {};
     if (updateData.name) dataToUpdate.name = updateData.name;
     if (updateData.email && updateData.email !== user.email) {
       // Check if email is already used

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 
 export default function Home() {

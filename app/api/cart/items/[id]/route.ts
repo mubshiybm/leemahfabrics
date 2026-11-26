@@ -23,7 +23,7 @@ export async function PATCH(
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const { id } = await params;
     const body = await request.json();
     const { quantity } = updateCartItemSchema.parse(body);
@@ -112,7 +112,7 @@ export async function DELETE(
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const { id } = await params;
 
     // Verify cart item belongs to user

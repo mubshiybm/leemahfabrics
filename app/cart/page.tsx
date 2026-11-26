@@ -19,22 +19,13 @@ export default function CartPage() {
   const { data: session } = useSession();
   const router = useRouter();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [discount, setDiscount] = useState(0);
   const [appliedPromo, setAppliedPromo] = useState("");
 
   const TAX_RATE = 0.075; // 7.5%
   const SHIPPING_FEE = 2000; // ₦2,000
-
-  useEffect(() => {
-    if (!session) {
-      router.push("/login?redirect=/cart");
-      return;
-    }
-
-    fetchCart();
-  }, [session, router]);
 
   const fetchCart = async () => {
     try {
@@ -50,6 +41,16 @@ export default function CartPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!session) {
+      router.push("/login?redirect=/cart");
+      return;
+    }
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchCart();
+  }, [session, router]);
 
   const updateQuantity = async (itemId: string, newQuantity: number) => {
     if (newQuantity < 1) {

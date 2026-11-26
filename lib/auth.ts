@@ -61,12 +61,8 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }: { session: Session; token: JWT }) {
       if (session.user) {
-        const sessionUser = session.user as Session["user"] & {
-          id?: string;
-          role?: string;
-        };
-        sessionUser.id = typeof token.id === "string" ? token.id : undefined;
-        sessionUser.role = typeof token.role === "string" ? token.role : undefined;
+        (session.user as Session["user"] & { id: string }).id =
+          typeof token.id === "string" ? token.id : "";
       }
       return session;
     },

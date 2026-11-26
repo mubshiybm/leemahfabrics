@@ -31,7 +31,7 @@ async function main() {
   const adminPassword = await bcrypt.hash("Admin@12345", 10);
   const customerPassword = await bcrypt.hash("Customer@12345", 10);
 
-  const admin = await prisma.user.create({
+  await prisma.user.create({
     data: {
       email: "admin@leemnas.com",
       name: "Admin User",
@@ -108,7 +108,7 @@ async function main() {
   // ============= PRODUCTS & VARIANTS =============
 
   // Clothing: Linen Shirt
-  const linnenShirt = await prisma.product.create({
+  await prisma.product.create({
     data: {
       name: "Premium Linen Shirt",
       slug: "premium-linen-shirt",
@@ -197,7 +197,7 @@ async function main() {
   });
 
   // Clothing: Denim Jacket
-  const denimJacket = await prisma.product.create({
+  await prisma.product.create({
     data: {
       name: "Classic Denim Jacket",
       slug: "classic-denim-jacket",
@@ -267,7 +267,7 @@ async function main() {
   });
 
   // Shoes: Running Sneakers
-  const runningShoes = await prisma.product.create({
+  await prisma.product.create({
     data: {
       name: "Comfortable Running Sneakers",
       slug: "comfortable-running-sneakers",
@@ -338,7 +338,7 @@ async function main() {
   });
 
   // Bags: Leather Backpack
-  const leatherBackpack = await prisma.product.create({
+  await prisma.product.create({
     data: {
       name: "Premium Leather Backpack",
       slug: "premium-leather-backpack",
@@ -396,7 +396,7 @@ async function main() {
   });
 
   // Gadgets: Wireless Earbuds
-  const wirelessEarbuds = await prisma.product.create({
+  await prisma.product.create({
     data: {
       name: "Premium Wireless Earbuds",
       slug: "premium-wireless-earbuds",

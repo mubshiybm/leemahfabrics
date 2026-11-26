@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const { searchParams } = new URL(request.url);
     const page = Math.max(1, parseInt(searchParams.get("page") || "1"));
     const limit = Math.min(50, parseInt(searchParams.get("limit") || "10"));
@@ -84,9 +84,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const body = await request.json();
-    const { shippingAddressId, billingAddressId, deliveryMethod, discountCode } =
+    const { shippingAddressId, deliveryMethod, discountCode } =
       createOrderSchema.parse(body);
 
     // Verify shipping address belongs to user

@@ -19,13 +19,12 @@ interface Product {
 export default function ProductsPage() {
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "all");
   const [priceRange, setPriceRange] = useState({ min: 0, max: 500000 });
   const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
 
   // Sample products data
   const sampleProducts: Product[] = [
@@ -117,13 +116,13 @@ export default function ProductsPage() {
   ];
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
-    // Simulate API call
     setTimeout(() => {
       setProducts(sampleProducts);
       setLoading(false);
     }, 500);
-  }, [sortBy, selectedCategory, priceRange, page]);
+  }, [sortBy, selectedCategory, priceRange, page, sampleProducts]);
 
   const handleAddToCart = (productId: string) => {
     console.log("Added to cart:", productId);
@@ -316,7 +315,7 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Pagination */}
-                {hasMore && (
+                {products.length > 0 && (
                   <div className="mt-12 text-center">
                     <button
                       onClick={() => setPage(page + 1)}
