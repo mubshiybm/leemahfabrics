@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SessionProvider } from "next-auth/react";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ClientSessionProvider from "@/components/ClientSessionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,24 +21,22 @@ export const metadata: Metadata = {
     "Shop premium fashion, accessories, and lifestyle products from Leemnas Collection.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession(authOptions);
-
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white dark:bg-slate-950">
-        <SessionProvider session={session}>
+        <ClientSessionProvider>
           <Navigation />
           <main className="flex-1 w-full">{children}</main>
           <Footer />
-        </SessionProvider>
+        </ClientSessionProvider>
       </body>
     </html>
   );
